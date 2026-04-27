@@ -1,0 +1,282 @@
+/* ═══════════════════════════════════════════════════════════════
+   HERO SECTION — Portfolio-Style Layered Typography
+   Replicates the creative portfolio design with text in front of 
+   a full-covering background photo, using semi-transparent text.
+   ═══════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800;900&family=Inter:wght@300;400;500&display=swap');
+
+/* ── Section Container ────────────────────────────────────────── */
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  background-color: #1e1e1c;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+  user-select: none;
+}
+
+/* ── Background Covering Photo ───────────────────────────────── */
+.hero-background-covering-photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.hero-background-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 10, 10, 0.45);
+  z-index: 10;
+}
+
+/* ── Corner Text Elements ─────────────────────────────────────── */
+.hero-corner {
+  position: absolute;
+  z-index: 30;
+}
+
+.hero-top-left {
+  top: 48px;
+  left: 56px;
+}
+
+.hero-top-right {
+  top: 44px;
+  right: 56px;
+}
+
+.hero-bottom-left {
+  bottom: 48px;
+  left: 56px;
+}
+
+.hero-bottom-right {
+  bottom: 48px;
+  right: 56px;
+}
+
+.hero-small-text {
+  font-family: 'Inter', 'Satoshi', sans-serif;
+  font-weight: 300;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  /* Subtly semi-transparent descriptive text */
+  color: rgba(253, 253, 208, 0.7); 
+  transition: opacity 0.4s ease;
+}
+
+.hero-small-text:hover {
+  opacity: 1;
+}
+
+/* ── Arrow Button (Top Right) ──────────────────────────────────── */
+.hero-arrow-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px 0;
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.hero-arrow-btn:hover {
+  transform: translateX(6px);
+}
+
+.hero-arrow-line {
+  display: block;
+  width: 44px;
+  height: 1.5px;
+  /* Subtly semi-transparent line */
+  background: rgba(253, 253, 208, 0.6);
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.hero-arrow-btn:hover .hero-arrow-line {
+  width: 60px;
+  background: rgba(253, 253, 208, 1);
+}
+
+.hero-arrow-icon {
+  font-family: 'Inter', sans-serif;
+  font-size: 20px;
+  /* Subtly semi-transparent icon */
+  color: rgba(253, 253, 208, 0.7);
+  line-height: 1;
+  transition: color 0.3s ease;
+}
+
+.hero-arrow-btn:hover .hero-arrow-icon {
+  color: rgba(253, 253, 208, 1);
+}
+
+/* ── Central Composition ──────────────────────────────────────── */
+.hero-center {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  z-index: 20;
+}
+
+/* ── Large Primary Typography ────────────────────────────────── */
+.hero-title {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 0.92;
+  gap: 0;
+  pointer-events: none;
+  /* Center relative to viewport: 50vw minus the 256px sidebar width */
+  left: calc(50vw - 256px);
+  top: 50%;
+  transform: translate(-50%, -50%);
+  /* width: 100%; removed to shrink-wrap */
+}
+
+.hero-title-word {
+  font-family: 'Playfair Display', 'Georgia', serif;
+  font-weight: 900;
+  /* Subtly semi-transparent central text */
+  color: rgba(253, 253, 208, 0.85);
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  display: block;
+  text-align: center;
+  opacity: 0;
+  animation: heroTextReveal 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.hero-title-word:nth-child(1) {
+  font-size: clamp(100px, 16vw, 240px);
+  animation-delay: 0.2s;
+}
+
+.hero-title-word:nth-child(2) {
+  font-size: clamp(80px, 13vw, 195px);
+  animation-delay: 0.4s;
+  margin-top: -5px;
+}
+
+.hero-subtitle {
+  font-family: 'Playfair Display', 'Georgia', serif;
+  font-weight: 300;
+  font-size: clamp(28px, 4vw, 36px);
+  letter-spacing: 0.2em;
+  color: rgba(253, 253, 208, 0.75);
+  margin-top: 16px;
+  opacity: 0;
+  animation: heroTextReveal 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  animation-delay: 0.6s;
+  text-transform: uppercase;
+  align-self: flex-end; /* Align to the right edge of the title */
+}
+
+.author-text {
+  font-family: 'Playfair Display', 'Georgia', serif;
+  font-size: 28px;
+  letter-spacing: 0.08em;
+  font-weight: 400;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════════════════════════════ */
+
+@keyframes heroTextReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+    letter-spacing: 0.1em;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: -0.03em;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE ADJUSTMENTS
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 1024px) {
+  .hero-top-left,
+  .hero-bottom-left {
+    left: 32px;
+  }
+
+  .hero-top-right,
+  .hero-bottom-right {
+    right: 32px;
+  }
+
+  .hero-top-left,
+  .hero-top-right {
+    top: 32px;
+  }
+
+  .hero-bottom-left,
+  .hero-bottom-right {
+    bottom: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-top-left,
+  .hero-bottom-left {
+    left: 24px;
+  }
+
+  .hero-top-right,
+  .hero-bottom-right {
+    right: 24px;
+  }
+
+  .hero-top-left,
+  .hero-top-right {
+    top: 24px;
+  }
+
+  .hero-bottom-left,
+  .hero-bottom-right {
+    bottom: 24px;
+  }
+
+  .hero-small-text {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-section {
+    min-height: 500px;
+  }
+
+  .hero-small-text {
+    font-size: 10px;
+  }
+
+  .hero-arrow-line {
+    width: 28px;
+  }
+}
